@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIT-Coder | Learn to Code by Building What You Want</title>
+
+  <!-- Google Fonts: Outfit (Bauhaus) & Fira Code (Monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Bauhaus Background Geometric Shapes (10-20% Opacity) -->
+  <div class="bauhaus-bg-decorations">
+    <div class="bg-shape circle-blue"></div>
+    <div class="bg-shape triangle-yellow"></div>
+  </div>
+
+  <div id="app">
+
+    <!-- LANDING VIEW -->
+    <div id="landing-view" style="display: block;">
+
+      <!-- HERO SPLIT LAYOUT -->
+      <div class="hero-split">
+
+        <!-- Left Side: Brand, Headings, Generator Card -->
+        <div class="hero-left">
+          <!-- Brand Header -->
+          <div class="brand">
+            <div class="brand-square"></div>
+            <span>JIT-CODER</span>
+          </div>
+
+          <h1 class="hero-title">BUILD WHAT YOU WANT.<br>LEARN AS YOU GO.</h1>
+          <p class="hero-subtitle">
+            Skip the weeks of dry syntax lectures. We teach you only the 20% of code concepts you need, right in the
+            order you'll actually use them.
+          </p>
+
+          <!-- Dynamic Curriculum Generator (Card) -->
+          <div class="generator-card card">
+            <svg class="card-deco deco-circle-red" viewBox="0 0 16 16">
+              <circle cx="8" cy="8" r="7" fill="var(--color-red)" stroke="var(--text-black)" stroke-width="2" />
+            </svg>
+
+            <div class="form-group">
+              <label for="project-idea">WHAT PROJECT DO YOU WANT TO BUILD?</label>
+              <div class="input-container">
+                <i data-lucide="sparkles"></i>
+                <input type="text" id="project-idea" class="form-control"
+                  placeholder="e.g. A Discord bot that posts cat photos, a budgeting app..." required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="project-lang">SELECT LANGUAGE</label>
+                <select id="project-lang" class="form-control">
+                  <option value="Python">Python</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="HTML/CSS">HTML/CSS</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="display: flex; align-items: flex-end; margin-bottom: 0;">
+                <button id="btn-generate" class="btn btn-primary btn-blue"
+                  style="width: 100%; justify-content: center; height: 50px;">
+                  <i data-lucide="sparkles"></i> GENERATE CURRICULUM
+                </button>
+              </div>
+            </div>
+
+            <div id="generation-error"
+              style="display: none; color: var(--color-red); font-weight: 900; margin-top: 16px; text-transform: uppercase; font-size: 0.85rem; border: 2px solid var(--text-black); padding: 12px; background-color: #FFFFF0;">
+            </div>
+
+            <div style="text-align: center; margin-top: 16px;">
+              <p style="font-size: 0.85rem; color: #121212; font-weight: 700;">
+                Custom projects require a free OpenRouter API key. Add it in <a href="#" id="open-settings-btn"
+                  class="text-underline" style="color:#1040C0; font-weight:900;">SETTINGS</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Blue Accent Panel with Geometric Art -->
+        <div class="hero-right-blue">
+          <div class="bauhaus-art">
+            <svg viewBox="0 0 320 320" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+              <circle cx="100" cy="100" r="80" fill="var(--color-red)" stroke="var(--text-black)" stroke-width="6" />
+              <polygon points="210,120 300,300 120,300" fill="var(--color-yellow)" stroke="var(--text-black)"
+                stroke-width="6" stroke-linejoin="miter" />
+              <rect x="200" y="110" width="80" height="80" fill="var(--text-black)" />
+            </svg>
+            <div class="art-title">JIT</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRELOADED SANDBOX PROJECTS (Yellow Background) -->
+      <section class="sandbox-section-yellow">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="sandbox-section-title">START INSTANTLY (NO API KEY REQUIRED)</h2>
+          </div>
+
+          <div class="sandbox-grid">
+            <!-- Sandbox Project 1 -->
+            <div class="sandbox-card card python" data-project="todo_python">
+              <svg class="card-deco deco-triangle-yellow" viewBox="0 0 16 16">
+                <polygon points="8,1.5 14.5,14.5 1.5,14.5" fill="var(--color-yellow)" stroke="var(--text-black)"
+                  stroke-width="2" stroke-linejoin="miter" />
+              </svg>
+              <div class="card-icon">
+                <i data-lucide="terminal"></i>
+              </div>
+              <h3>TODO TRACKER</h3>
+              <p>Build a local command-line todo planner. Learn variables, lists, while loops, and conditionals.</p>
+              <div class="card-meta">
+                <span class="badge badge-info">Python</span>
+                <span class="badge-difficulty">BEGINNER</span>
+                <span class="step-count">4 STEPS</span>
+              </div>
+            </div>
+
+            <!-- Sandbox Project 2 -->
+            <div class="sandbox-card card javascript" data-project="discord_cat_bot">
+              <svg class="card-deco deco-circle-blue" viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="7" fill="var(--color-blue)" stroke="var(--text-black)" stroke-width="2" />
+              </svg>
+              <div class="card-icon">
+                <i data-lucide="message-square"></i>
+              </div>
+              <h3>DISCORD CAT BOT</h3>
+              <p>Build a bot that posts cat memes on Discord. Learn Node.js packages, client client init, and event
+                handlers.</p>
+              <div class="card-meta">
+                <span class="badge badge-warning">JavaScript</span>
+                <span class="badge-difficulty">INTERMEDIATE</span>
+                <span class="step-count">3 STEPS</span>
+              </div>
+            </div>
+
+            <!-- Sandbox Project 3 -->
+            <div class="sandbox-card card htmlcss" data-project="portfolio_html">
+              <svg class="card-deco deco-square-red" viewBox="0 0 16 16">
+                <rect x="1" y="1" width="14" height="14" fill="var(--color-red)" stroke="var(--text-black)"
+                  stroke-width="2" />
+              </svg>
+              <div class="card-icon">
+                <i data-lucide="layout"></i>
+              </div>
+              <h3>PORTFOLIO SITE</h3>
+              <p>Build your developer home page. Learn semantic layout structure, basic colors, spacing, card
+                formatting, and responsive styling.</p>
+              <div class="card-meta">
+                <span class="badge badge-accent">HTML/CSS</span>
+                <span class="badge-difficulty">BEGINNER</span>
+                <span class="step-count">2 STEPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MAIN DASHBOARD VIEW -->
+    <div id="dashboard-view" style="display: none;">
+      <!-- Header Navbar -->
+      <nav class="navbar">
+        <div class="container">
+          <div class="nav-left">
+            <button id="btn-home-nav" class="btn btn-secondary">
+              <i data-lucide="home"></i> HOME
+            </button>
+            <div class="project-title-nav" id="project-title-text">PROJECT TITLE</div>
+          </div>
+
+          <div class="nav-right">
+            <div class="progress-container">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+              </div>
+              <span class="progress-text" id="progress-text-display">0/0 COMPLETED</span>
+            </div>
+
+            <!-- Settings trigger button -->
+            <button id="open-settings-dashboard" class="btn btn-secondary"
+              onclick="document.getElementById('settings-overlay').classList.add('active')">
+              <i data-lucide="settings"></i> API SETTINGS
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Dashboard Layout -->
+      <div class="container">
+        <div class="dashboard-layout show-debugger">
+
+          <!-- Left Sidebar: Roadmap Timeline -->
+          <aside class="sidebar-roadmap card">
+            <svg class="card-deco deco-circle-red" viewBox="0 0 16 16">
+              <circle cx="8" cy="8" r="7" fill="var(--color-red)" stroke="var(--text-black)" stroke-width="2" />
+            </svg>
+            <h3 class="sidebar-title">PROJECT ROADMAP</h3>
+            <div class="roadmap-timeline" id="roadmap-timeline-container">
+              <!-- Rendered Dynamically -->
+            </div>
+          </aside>
+
+          <!-- Center Workspace Panel -->
+          <main class="workspace-panel">
+            <div class="step-card card">
+              <svg class="card-deco deco-triangle-yellow" viewBox="0 0 16 16">
+                <polygon points="8,1.5 14.5,14.5 1.5,14.5" fill="var(--color-yellow)" stroke="var(--text-black)"
+                  stroke-width="2" stroke-linejoin="miter" />
+              </svg>
+
+              <!-- Step Header -->
+              <header class="step-header">
+                <span class="step-badge" id="step-badge-element">SETUP</span>
+                <h1 class="step-title" id="step-title-element">STEP TITLE</h1>
+                <p class="step-desc" id="step-desc-element">Step Description text explaining what we are making in this
+                  milestone.</p>
+              </header>
+
+              <!-- 1. The Task Block -->
+              <div class="content-block">
+                <h3 class="block-title"><i data-lucide="compass"></i> 1. THE TASK</h3>
+                <div class="task-box">
+                  <p id="step-task-text"></p>
+                </div>
+              </div>
+
+              <!-- 2. The Concept & Example Block -->
+              <div class="content-block">
+                <h3 class="block-title"><i data-lucide="book-open"></i> 2. THE CONCEPT & PARALLEL EXAMPLE</h3>
+                <p id="step-concept-explanation" class="concept-explanation-text"></p>
+
+                <div class="code-container">
+                  <div class="code-header">
+                    <span id="step-concept-title">Parallel Example</span>
+                    <button class="btn-copy" id="concept-copy-btn" title="Copy example code"><i data-lucide="copy"
+                        style="width:14px; height:14px;"></i></button>
+                  </div>
+                  <pre><code id="concept-code-content"># Example code</code></pre>
+                </div>
+              </div>
+
+              <!-- 3. Verify Your Screen Block -->
+              <div class="content-block">
+                <h3 class="block-title"><i data-lucide="terminal"></i> 3. VERIFY YOUR SCREEN</h3>
+                <p id="verify-question-text" class="verify-question-subtext">Run your code. What printed on your screen?
+                </p>
+
+                <div class="form-group verify-group">
+                  <input type="text" id="verify-output-input" class="form-control verify-input"
+                    placeholder="Type exactly what you see on your screen..." autocomplete="off">
+                  <button id="btn-verify-output" class="btn btn-primary btn-yellow">VERIFY OUTPUT</button>
+                </div>
+                <div id="verify-output-feedback" class="quiz-feedback"></div>
+              </div>
+
+              <!-- What You Just Built Block (New Card) -->
+              <div class="card what-you-built-card-bauhaus" id="what-you-built-card" style="display: none;">
+                <svg class="card-deco deco-square-red" viewBox="0 0 16 16">
+                  <rect x="1" y="1" width="14" height="14" fill="var(--color-red)" stroke="var(--text-black)"
+                    stroke-width="2" />
+                </svg>
+                <p class="what-you-built-title">WHAT YOU JUST BUILT</p>
+                <p id="what-you-built-explanation" class="what-you-built-body"></p>
+                <p id="what-you-built-why-matters" class="what-you-built-why"></p>
+              </div>
+
+              <!-- Navigation Footer inside Card -->
+              <footer class="workspace-footer">
+                <button id="btn-prev-step" class="btn btn-secondary">
+                  <i data-lucide="arrow-left"></i> PREVIOUS STEP
+                </button>
+                <button id="btn-next-step" class="btn btn-primary btn-red" style="display: none;" disabled>
+                  COMPLETE & NEXT STEP <i data-lucide="arrow-right"></i>
+                </button>
+              </footer>
+
+            </div>
+          </main>
+
+          <!-- Right Sidebar: Stuck / Error Debugger Panel -->
+          <aside class="sidebar-debugger card">
+            <svg class="card-deco deco-circle-blue" viewBox="0 0 16 16">
+              <circle cx="8" cy="8" r="7" fill="var(--color-blue)" stroke="var(--text-black)" stroke-width="2" />
+            </svg>
+            <header class="debugger-header">
+              <h3><i data-lucide="heart-handshake"></i> JIT-STUCK HELPER</h3>
+            </header>
+
+            <div class="debugger-content">
+              <!-- Chat Logs -->
+              <div class="debugger-chat" id="debugger-chat-container">
+                <!-- Chat bubbles -->
+              </div>
+
+              <!-- User Stuck input panel -->
+              <div class="debugger-input-group">
+                <p class="debugger-input-label">Paste error messages or ask a question:</p>
+                <textarea id="debugger-input" class="debugger-textarea"
+                  placeholder="e.g. I get IndentationError: expected an indented block..."></textarea>
+                <button id="debugger-send-btn" class="btn btn-primary btn-red"
+                  style="width: 100%; justify-content: center; font-size: 0.85rem; padding: 10px;">
+                  <i data-lucide="send"></i> ASK HELPER
+                </button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CONGRATS / COMPLETE PROJECT VIEW -->
+    <div id="congrats-view" class="container" style="display: none;">
+      <main class="congrats-card card text-center">
+        <svg class="card-deco deco-circle-red" style="top:-20px; right:-20px; width:40px; height:40px;"
+          viewBox="0 0 16 16">
+          <circle cx="8" cy="8" r="7" fill="var(--color-red)" stroke="var(--text-black)" stroke-width="2" />
+        </svg>
+        <div class="congrats-icon">
+          <i data-lucide="trophy"></i>
+        </div>
+        <h2 class="congrats-headline">PROJECT COMPLETED!</h2>
+        <p class="congrats-body">You did it! You successfully built the app on your computer, writing and running the
+          code locally. This is how real developers build applications.</p>
+
+        <div class="congrats-stats">
+          <div class="stat-item card">
+            <div class="stat-val" id="stats-project-title">PROJECT NAME</div>
+            <div class="stat-label">PROJECT BUILT</div>
+          </div>
+          <div class="stat-item card">
+            <div class="stat-val" id="stats-lang-val">PYTHON</div>
+            <div class="stat-label">LANGUAGE</div>
+          </div>
+          <div class="stat-item card">
+            <div class="stat-val" id="stats-steps-val">5</div>
+            <div class="stat-label">MILESTONES</div>
+          </div>
+        </div>
+
+        <button id="btn-reset-congrats" class="btn btn-primary btn-yellow"
+          style="font-size:1.1rem; padding: 12px 24px;">
+          <i data-lucide="sparkles"></i> BUILD ANOTHER PROJECT
+        </button>
+      </main>
+    </div>
+
+    <!-- SETTINGS MODAL OVERLAY -->
+    <div id="settings-overlay" class="modal-overlay">
+      <div class="modal-content card">
+        <svg class="card-deco deco-square-red" viewBox="0 0 16 16">
+          <rect x="1" y="1" width="14" height="14" fill="var(--color-red)" stroke="var(--text-black)"
+            stroke-width="2" />
+        </svg>
+        <header class="modal-header">
+          <h3 class="modal-title"><i data-lucide="settings"></i> JIT-CODER SETTINGS</h3>
+          <button id="close-modal-btn" class="modal-close">&times;</button>
+        </header>
+
+        <div class="form-group">
+          <label for="api-key-input">OPENROUTER API KEY</label>
+          <input type="password" id="api-key-input" class="form-control" placeholder="sk-or-v1-...">
+        </div>
+
+        <div class="api-instructions">
+          <p style="color: #121212; line-height: 1.5; margin-bottom: 8px; font-weight: 700;">
+            To generate custom projects, you need an OpenRouter API Key.
+          </p>
+          <p style="color: #121212; line-height: 1.5;">
+            Keys are completely free. Get one in less than a minute at:
+            <a href="https://openrouter.ai/keys" target="_blank" class="text-underline"
+              style="color:#1040C0; font-weight:900;">OpenRouter Console</a>.
+          </p>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+          <button class="btn btn-secondary"
+            onclick="document.getElementById('settings-overlay').classList.remove('active')">CANCEL</button>
+          <button id="save-key-btn" class="btn btn-primary btn-red">SAVE CHANGES</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- JS Modules -->
+  <script src="gemini.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
